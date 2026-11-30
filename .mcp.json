@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "bankrolled": {
+      "type": "http",
+      "url": "https://bankrolled.ai/mcp",
+      "note": "Official hosted Bankrolled.ai Agent Hub MCP server (Streamable HTTP). Read-only. No authentication, no API key, no payment. Tools: health_check, pricing_list, money_fact, scheme_lookup, cross_border_check. All free."
+    }
+  }
+}
