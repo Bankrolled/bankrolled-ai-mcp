@@ -1,10 +1,10 @@
 # Bankrolled.ai Agent Hub (remote MCP server)
 
-A free, read-only [MCP](https://modelcontextprotocol.io) server that answers personal-finance limit questions with an official source and an `as_of` date, for **US, UK, CA, AU and NZ**: deposit insurance (FDIC, FSCS, CDIC, AU FCS, NZ DCS) and contribution limits and allowances (ISA, 401(k), IRA, HSA, TFSA, RRSP, FHSA, super caps, KiwiSaver and more).
+A free, read-only [MCP](https://modelcontextprotocol.io) server that answers personal-finance limit questions with an official source and an `as_of` date, for **US, UK, CA, AU and NZ**: deposit insurance (FDIC, FSCS, CDIC, AU FCS, NZ DCS) and contribution limits and allowances (ISA, 401(k), IRA, HSA, TFSA, RRSP, FHSA, super caps, KiwiSaver and more). It also returns dated snapshots of what lands on £200 / US$200 remittances from the UK and US to seven countries (not live quotes).
 
 - **Endpoint:** `https://bankrolled.ai/mcp` (Streamable HTTP, JSON-RPC 2.0)
 - **Registry name:** `ai.bankrolled/agent-hub` (Official MCP Registry)
-- **Version:** 1.5.9
+- **Version:** 1.6.0
 - **Cost:** free. `billed: false` on every answer. No API key, no account, no sign-up, no payment.
 - **Run by:** CLYFAR LTD (company 08922294) trading as Bankrolled
 - **Contact:** agents@bankrolled.com
@@ -17,7 +17,7 @@ Limits change. Each answer comes back with the regulator's URL and an `as_of` da
 
 ## Tools
 
-All five tools are free and read-only. Titles below match the live `tools/list` response of version 1.5.9.
+All six tools are free and read-only. Titles below match the live `tools/list` response of version 1.6.0.
 
 | Tool | Title | What it does |
 |------|-------|--------------|
@@ -26,6 +26,7 @@ All five tools are free and read-only. Titles below match the live `tools/list` 
 | `money_fact` | Official Money Limit Lookup | One official, dated limit: deposit insurance, or contribution limits and allowances. Pass `q` in plain English or as a fact key. Returns `fact`, `source` {name, url}, `as_of`, `jurisdiction`, `cite`. |
 | `scheme_lookup` | Deposit Insurance Scheme Lookup | A country's deposit-insurance scheme and headline coverage (US FDIC, UK FSCS, CA CDIC, AU FCS, NZ DCS) with the regulator's URL and `as_of`. `country` takes ISO codes or names. |
 | `cross_border_check` | Cross-Border Deposit Protection Check | Which deposit-insurance schemes apply to money held across a border, for `from_country` and `to_country` (US, UK, CA, AU, NZ), with official regulator URLs and `as_of`. Topic is `deposit_insurance` only. |
+| `remittance_check` | Remittance Land-Amount Check | What lands on a £200 send from the UK or a US$200 send from the US to Ghana, Kenya, Bangladesh, Nigeria, the Philippines, Pakistan or India, from the dated snapshot tables in Bankrolled's corridor guides (Wise and Instarem, bank-account payout). Each row has provider, fee, rate, amount received, `as_of`, provider `source_url` and `guide_url`. Snapshots, not live quotes: `usable_as_quote` is always `false`, rows 8+ days old are flagged stale and 31+ days old are withheld. Anything else returns `not_in_catalog`. |
 
 The server also offers three starter prompts (`fdic_limit`, `uk_fscs_vs_isa`, `scheme_for_ca`).
 

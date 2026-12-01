@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.bankrolled/agent-hub",
   "title": "Bankrolled.ai Agent Hub",
-  "description": "Free, sourced deposit-insurance/savings/retirement limits. US, UK, CA, AU, NZ. No key, no payment.",
-  "version": "1.5.9",
+  "description": "Free, sourced money limits (US/UK/CA/AU/NZ) and dated UK/US remittance snapshots. No key.",
+  "version": "1.6.0",
   "websiteUrl": "https://bankrolled.ai/",
   "remotes": [
     {
@@ -38,6 +38,11 @@
           "name": "cross_border_check",
           "title": "Cross-Border Deposit Protection Check",
           "description": "Answer cross-border money questions: deposit protection for non-residents, which schemes cover accounts held across borders. Returns sourced scheme information for both countries (from_country and to_country) with official regulator URLs and as_of dates. Covers US, UK, CA, AU, NZ. Free, no key. Unknown scenarios return not_in_catalog (never invents fees, FX rates, or coverage details)."
+        },
+        {
+          "name": "remittance_check",
+          "title": "Remittance Land-Amount Check",
+          "description": "What lands if you send £200 from the UK or US$200 from the US to Ghana, Kenya, Bangladesh, Nigeria, the Philippines, Pakistan or India, according to the dated snapshot tables published in Bankrolled corridor guides (Wise and Instarem, payout to a bank account). Each row carries provider, fee, rate, amount received, as_of, the provider source_url and the guide_url. This is a closed catalog of published snapshots, not a live quote: the FX market is open and moving, usable_as_quote is always false, snapshots 8+ days old are flagged stale and 31+ days old are withheld. Not a ranking, not advice. Other amounts, corridors or payout rails return not_in_catalog (never scaled or invented). Does not answer deposit protection; use cross_border_check for that. Free, no key."
         }
       ],
       "billed": false,
