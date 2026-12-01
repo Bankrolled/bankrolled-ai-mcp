@@ -1,6 +1,6 @@
 {
   "name": "bankrolled",
-  "version": "1.5.9",
+  "version": "1.6.0",
   "description": "Bankrolled.ai Agent Hub for Grok Build via the hosted, read-only Bankrolled MCP server at bankrolled.ai/mcp. Official, dated personal-finance limits for the US, UK, Canada, Australia and New Zealand: deposit insurance (FDIC, FSCS, CDIC, AU FCS, NZ DCS) and contribution limits and allowances (ISA, 401(k), IRA, HSA, TFSA, RRSP, FHSA, super caps, KiwiSaver). Every answer carries the regulator's source URL and an as-of date. All tools are free: no sign-in, no API key, no payment.",
   "author": {
     "name": "Bankrolled",
